@@ -89,6 +89,16 @@ h2::after{animation:grow .7s .15s cubic-bezier(.2,.7,.2,1) backwards}
 .stack img:nth-child(2){left:14px;top:10px;z-index:2}
 .stack img:nth-child(3){left:28px;transform:rotate(6deg)}
 .free{color:var(--red);font-weight:700}
+.sup{margin-top:36px;text-align:center}
+.sup>button{background:none;border:1px solid #333;color:var(--mut);font:inherit;font-size:13px;font-weight:700;padding:9px 16px;border-radius:999px;cursor:pointer;transition:transform .2s,border-color .2s,color .2s}
+.sup>button:active{transform:scale(.96)}
+@media(hover:hover){.sup>button:hover{border-color:#e8c832;color:#e8c832}}
+.supb{margin:16px auto 0;max-width:400px;border:1px solid var(--line);border-radius:14px;padding:18px;background:var(--card);text-align:center}
+.supb .net{font-size:13px;font-weight:700;letter-spacing:.06em;color:var(--mut);text-transform:uppercase}
+.supb .addr{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;word-break:break-all;margin:12px 0;line-height:1.5}
+.supb .cp{background:var(--red);border:1px solid var(--red);color:#fff;font:inherit;font-size:13px;font-weight:700;padding:11px 18px;border-radius:10px;cursor:pointer}
+.supb .cp:active{transform:scale(.97)}
+.supb .warn{color:var(--mut);font-size:12px;line-height:1.5;margin:14px 0 0}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -103,6 +113,13 @@ h2::after{animation:grow .7s .15s cubic-bezier(.2,.7,.2,1) backwards}
   <div class="proof"><h4 id="pl"></h4>
     <div class="st"><div><b class="cn" data-v="15">15</b><small id="s1"></small></div><div><b class="cn" data-v="6">6</b><small id="s2"></small></div><div><b class="cn" id="pc" data-v="100">100</b><small id="s3"></small></div></div>
     <p class="pz" id="p3"></p></div>
+  <div class="sup"><button id="sup" type="button" aria-expanded="false"></button>
+    <div class="supb" id="supb" hidden>
+      <div class="net" id="supn"></div>
+      <div class="addr" id="supa">TBefqkuRNKU5ZYTUKkPkzJLgvcc3gi3ARd</div>
+      <button class="cp" id="supc" type="button"></button>
+      <p class="warn" id="supw"></p>
+    </div></div>
 </section>
 <section id="view" hidden></section>
 </main>
@@ -122,6 +139,11 @@ var UI={
  s1:["лет в зависимостях","років у залежностях","years addicted"],
  s2:["лет свободы","років свободи","years free"],
  s3:["человек выбрали продукт","людей обрали продукт","people chose the product"],
+ sup:["💛 Поддержать проект · + к карме","💛 Підтримати проєкт · + до карми","💛 Support the project · + karma"],
+ supn:["USDT · сеть TRON (TRC-20)","USDT · мережа TRON (TRC-20)","USDT · TRON network (TRC-20)"],
+ supc:["Копировать адрес","Копіювати адресу","Copy address"],
+ supd:["Скопировано ✓","Скопійовано ✓","Copied ✓"],
+ supw:["Только USDT в сети TRON (TRC-20) — перевод в другой сети не дойдёт, средства будут потеряны.","Тільки USDT у мережі TRON (TRC-20) — переказ в іншій мережі не дійде, кошти буде втрачено.","USDT on the TRON network (TRC-20) only — a transfer on another network will not arrive and funds will be lost."],
  bk:["← Назад","← Назад","← Back"],
  pa:["СВОБОДА","СВОБОДА","FREEDOM"],
  pb:["ЭНЕРГИЯ","ЕНЕРГІЯ","ENERGY"],
@@ -173,7 +195,7 @@ function T(x){return Array.isArray(x)?x[LI]:x}
 function setLang(i){LI=i;try{localStorage.setItem("lg",CODES[i])}catch(e){}paint(false)}
 function paint(a){
   document.documentElement.lang=CODES[LI];
-  ["nm","h1","sb","t1","d1","t2","d2","o1","o2","s1","s2","s3","pl","p3"].forEach(function(k){document.getElementById(k).innerHTML=UI[k][LI]});
+  ["nm","h1","sb","t1","d1","t2","d2","o1","o2","s1","s2","s3","pl","p3","sup","supn","supc","supw"].forEach(function(k){document.getElementById(k).innerHTML=UI[k][LI]});
     document.getElementById("lg").innerHTML=LB.map(function(l,i){return '<button data-l="'+i+'" class="'+(i==LI?'on':'')+'">'+l+'</button>'}).join("");
   document.querySelectorAll("#lg button").forEach(function(b){b.onclick=function(){setLang(+b.dataset.l)}});
   render(a);
@@ -206,6 +228,12 @@ function render(a){
   if(a){stagger(view.querySelectorAll('.back,h2,.lead,h3,.lk,.prod,.note'));count(view)}
   document.getElementById("bk").onclick=function(){location.hash="";};
 }
+var supBtn=document.getElementById("sup"),supBox=document.getElementById("supb"),supCopy=document.getElementById("supc");
+supBtn.onclick=function(){var open=supBox.hidden;supBox.hidden=!open;supBtn.setAttribute("aria-expanded",open?"true":"false")};
+supCopy.onclick=function(){var addr=document.getElementById("supa").textContent.trim();
+ function done(){supCopy.textContent=UI.supd[LI];setTimeout(function(){supCopy.textContent=UI.supc[LI]},2000)}
+ function fb(){var ta=document.createElement("textarea");ta.value=addr;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();try{document.execCommand("copy");done()}catch(e){}document.body.removeChild(ta)}
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(addr).then(done,fb)}else fb()};
 document.querySelectorAll("[data-go]").forEach(function(b){b.onclick=function(){location.hash=b.dataset.go;}});
 window.addEventListener("hashchange",function(){render(true)});paint(true);
 </script>
