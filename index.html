@@ -67,6 +67,15 @@ h3{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--red)
 h2::after{animation:grow .7s .15s cubic-bezier(.2,.7,.2,1) backwards}
 @media(hover:hover){.big:hover{border-color:var(--red);background:#140000}.big:hover em{transform:translateX(8px)}.lk:hover{color:var(--red);padding-left:8px}.lk:hover::after{transform:translateX(5px)}}
 @media(prefers-reduced-motion:reduce){*,*::after{animation:none!important;transition:none!important}.pr s{text-decoration:line-through;background:none}}
+.prod{padding:18px 0;border-bottom:1px solid var(--line)}
+.prod .pt{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:19px;font-weight:700}
+.prod p{margin:6px 0 14px;color:var(--mut);font-size:14px;line-height:1.5}
+.btns{display:flex;gap:10px}
+.btn{flex:1;text-align:center;text-decoration:none;font-size:14px;font-weight:700;letter-spacing:.04em;padding:13px 8px;border-radius:10px;border:1px solid var(--red);color:#fff;background:var(--red);transition:transform .2s,background .2s}
+.btn:active{transform:scale(.97)}
+.btn.crypto{background:transparent;color:var(--tx);border-color:#444}
+@media(hover:hover){.btn:hover{background:#b00500}.btn.crypto:hover{border-color:var(--red);color:var(--red);background:transparent}}
+.free{color:var(--red);font-weight:700}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -92,9 +101,9 @@ var UI={
  h1:["Контроль и <i>апгрейд</i>","Контроль і <i>апгрейд</i>","Control &amp; <i>upgrade</i>"],
  sb:["Для тех, кто хочет бросить зависимость или стать сильнее.","Для тих, хто хоче кинути залежність або стати сильнішим.","For those who want to quit an addiction or get stronger."],
  t1:["СВОБОДА","СВОБОДА","FREEDOM"],
- d1:["Зависимость — это привычка, которую можно заменить.","Залежність — це звичка, яку можна замінити.","Addiction is a habit that can be replaced."],
+ d1:["Зависимость — это привычка, которую можно заменить.<br>Выход из самоубийственных автоматизмов.","Залежність — це звичка, яку можна замінити.<br>Вихід із самогубчих автоматизмів.","Addiction is a habit that can be replaced.<br>Out of suicidal automatisms."],
  t2:["ЭНЕРГИЯ","ЕНЕРГІЯ","ENERGY"],
- d2:["Предел — это просто текущая настройка.","Межа — це просто поточне налаштування.","A limit is just a current setting."],
+ d2:["Предел — это просто текущая настройка.<br>Сила · выносливость · ловкость · гибкость · скорость · биохакинг организма.","Межа — це просто поточне налаштування.<br>Сила · витривалість · спритність · гнучкість · швидкість · біохакінг організму.","A limit is just a current setting.<br>Strength · endurance · agility · flexibility · speed · body biohacking."],
  o1:["Программа от $10 →","Програма від $10 →","Program from $10 →"],
  o2:["Консультация — бесплатно →","Консультація — безкоштовно →","Consultation — free →"],
  s1:["лет в зависимостях","років у залежностях","years addicted"],
@@ -111,26 +120,31 @@ var UI={
 var D={
 freedom:{t:UI.t1,l:UI.d1,s:[
  {h:["Программы","Програми","Programs"],i:[
-  [["Сила Воли","Сила Волі","Willpower"],["3 дня · 3 видео-сессии","3 дні · 3 відео-сесії","3 days · 3 video sessions"],P+"alexeyvizma/posts/sila-voli-165919751","$10","$40"],
-  [["Калибровка","Калібрування","Calibration"],["7 дней лично со мной. Вы бросаете зависимость. Нет результата — бесплатно.","7 днів особисто зі мною. Ви кидаєте залежність. Немає результату — безкоштовно.","7 days one-on-one with me. You quit your addiction. No result — free."],["Калибровка","Калібрування","Calibration"],"$500"]]},
+  [["Сила Воли","Сила Волі","Willpower"],["3 дня · 3 видео-сессии. Выход из самоубийственных автоматизмов: видишь цепочку — меняешь звено.","3 дні · 3 відео-сесії. Вихід із самогубчих автоматизмів: бачиш ланцюг — міняєш ланку.","3 days · 3 video sessions. Out of suicidal automatisms: see the chain — change the link."],P+"alexeyvizma/posts/sila-voli-165919751","$10","$40","https://alexey-vizma.bytesell.app/products/sylavolyi",["Patreon","Patreon","Patreon"]],
+  [["Нейроклон Визьма Алексей","Нейроклон Візьма Олексій","Neuroclone Alexey Vizma"],["Обучен на методе ЗПЗ. Ведёт по этапам от А до Я: заменить деструктивные зависимости полезными привычками. Разговор в любое время, когда накрывает тяга.","Навчений на методі ЗПЗ. Веде етапами від А до Я: замінити деструктивні залежності корисними звичками. Розмова будь-коли, коли накриває тяга.","Trained on the ZPZ method. Guides you step by step from A to Z: replace destructive addictions with useful habits. Talk anytime craving hits."],["Нейроклон","Нейроклон","Neuroclone"],"$20",null,"https://alexey-vizma.bytesell.app/products/neyroset-klon-alekseya-vizmy",["Telegram","Telegram","Telegram"]],
+  [["Ковчег — закрытая группа поддержки","Ковчег — закрита група підтримки","Ark — closed support group"],["Каждый день поддерживают и мотивируют не сдаться. Выкарабкаться из ямы автоматизмов и самоубийственных паттернов, выйти из нелюбимой работы, автоматизировать заработок с ИИ. Не в одиночку.","Щодня підтримують і мотивують не здатися. Викарабкатися з ями автоматизмів і самогубчих патернів, вийти з нелюбимої роботи, автоматизувати заробіток з ШІ. Не поодинці.","Daily support and motivation not to give up. Climb out of automatisms and suicidal patterns, leave a job you hate, automate income with AI. Not alone."],P+"alexeyvizma/membership",["$10/мес","$10/міс","$10/mo"],null,"https://alexey-vizma.bytesell.app/products/kovcheg-zakrytaya-gruppa",["Patreon","Patreon","Patreon"]],
+  [["Калибровка","Калібрування","Calibration"],["7 дней лично со мной. Вы бросаете зависимость. Нет результата — бесплатно.","7 днів особисто зі мною. Ви кидаєте залежність. Немає результату — безкоштовно.","7 days one-on-one with me. You quit your addiction. No result — free."],["Калибровка","Калібрування","Calibration"],"$500",null,"https://alexey-vizma.bytesell.app/products",["Telegram","Telegram","Telegram"],["Крипта — магазин","Крипта — магазин","Crypto — shop"]],
+  [["Книги","Книги","Books"],["«Метод ЗПЗ», «Свобода. Невидимое рабство», «Обезьяна с телефоном» и другие. Оплата только криптой.","«Метод ЗПЗ», «Свобода. Невидиме рабство», «Мавпа з телефоном» та інші. Оплата лише криптою.","“ZPZ Method”, “Freedom. Invisible Slavery”, “Monkey with a Phone” and more. Crypto only."],"https://alexey-vizma.bytesell.app/products","$3",null,"https://alexey-vizma.bytesell.app/products",["Магазин","Магазин","Shop"]]]},
  {h:["Соцсети","Соцмережі","Social"],i:[
-  ["TikTok","@svobodachelovek","https://www.tiktok.com/@svobodachelovek"],
-  ["YouTube","@svobodacheloveka","https://www.youtube.com/@svobodacheloveka"],
-  ["Pinterest","","https://pin.it/1p7eNBx04"]]},
+  ["TikTok","@svobodachelovek","https://www.tiktok.com/@svobodachelovek",["Бесплатно","Безкоштовно","Free"]],
+  ["YouTube","@svobodacheloveka","https://www.youtube.com/@svobodacheloveka",["Бесплатно","Безкоштовно","Free"]],
+  ["Pinterest","","https://pin.it/1p7eNBx04",["Бесплатно","Безкоштовно","Free"]]]},
  {h:["Связь","Зв’язок","Contact"],i:[
-  ["Telegram","@alexeyvizma","https://t.me/alexeyvizma"],
-  ["Patreon","","https://www.patreon.com/alexeyvizma"]]}]},
+  ["Telegram","@alexeyvizma","https://t.me/alexeyvizma",["Бесплатно","Безкоштовно","Free"]],
+  ["Patreon","","https://www.patreon.com/alexeyvizma",["Бесплатно","Безкоштовно","Free"]]]}]},
 energy:{t:UI.t2,l:UI.d2,s:[
  {h:["Спортивные каналы","Спортивні канали","Sports channels"],i:[
-  ["YouTube","@alexeyvizma","https://www.youtube.com/@alexeyvizma"],
-  ["TikTok","@alexeyvizma","https://www.tiktok.com/@alexeyvizma"],
-  ["Instagram","@alexeyvizma","https://www.instagram.com/alexeyvizma"]]},
+  ["YouTube","@alexeyvizma","https://www.youtube.com/@alexeyvizma",["Бесплатно","Безкоштовно","Free"]],
+  ["TikTok","@alexeyvizma","https://www.tiktok.com/@alexeyvizma",["Бесплатно","Безкоштовно","Free"]],
+  ["Instagram","@alexeyvizma","https://www.instagram.com/alexeyvizma",["Бесплатно","Безкоштовно","Free"]]]},
+ {h:["Продукт","Продукт","Product"],i:[
+  [["Энергия. Лаборатория тела и мозга","Енергія. Лабораторія тіла і мозку","Energy. Body & Brain Lab"],["Приложение для начала изменения организма и жизни: расчёт питания под цель — масса, похудение или рельеф, план сна, PhenoAge, планировщик, финансы и программа прокачки энергии на 4 недели. Сила, выносливость, ловкость, гибкость, скорость, биохакинг организма.","Застосунок для початку зміни організму й життя: розрахунок харчування під ціль — маса, схуднення або рельєф, план сну, PhenoAge, планувальник, фінанси і програма прокачування енергії на 4 тижні. Сила, витривалість, спритність, гнучкість, швидкість, біохакінг організму.","An app to start changing your body and life: nutrition calculated for your goal — mass, fat loss or definition, a sleep plan, PhenoAge, planner, finances and a 4-week energy upgrade program. Strength, endurance, agility, flexibility, speed, body biohacking."],["Энергия. Лаборатория тела и мозга","Енергія. Лабораторія тіла і мозку","Energy. Body & Brain Lab"],"$20",null,"https://alexey-vizma.bytesell.app/products/energia",["Telegram","Telegram","Telegram"],["Крипта","Крипта","Crypto"]]]},
  {h:["Калибровка","Калібрування","Calibration"],i:[
-  [["Калибровка","Калібрування","Calibration"],["7 дней лично со мной. Выносливость и дисциплина растут — вы это чувствуете. Не почувствовали — бесплатно.","7 днів особисто зі мною. Витривалість і дисципліна ростуть — ви це відчуваєте. Не відчули — безкоштовно.","7 days one-on-one with me. Your endurance and discipline grow — you feel it. Don’t feel it — free."],["Калибровка: дисциплина и выносливость","Калібрування: дисципліна та витривалість","Calibration: discipline and endurance"],"$500"]]},
+  [["Калибровка","Калібрування","Calibration"],["7 дней лично со мной. Выносливость и дисциплина растут — вы это чувствуете. Не почувствовали — бесплатно.","7 днів особисто зі мною. Витривалість і дисципліна ростуть — ви це відчуваєте. Не відчули — безкоштовно.","7 days one-on-one with me. Your endurance and discipline grow — you feel it. Don’t feel it — free."],["Калибровка: дисциплина и выносливость","Калібрування: дисципліна та витривалість","Calibration: discipline and endurance"],"$500",null,"https://alexey-vizma.bytesell.app/products",["Telegram","Telegram","Telegram"],["Крипта — магазин","Крипта — магазин","Crypto — shop"]]]},
  {h:["Консультация","Консультація","Consultation"],i:[
   [["Записаться","Записатися","Book"],"",["Консультация","Консультація","Consultation"],["Бесплатно","Безкоштовно","Free"]]]},
  {h:["Связь","Зв’язок","Contact"],i:[
-  ["Telegram","@alexeyvizma","https://t.me/alexeyvizma"]]}],
+  ["Telegram","@alexeyvizma","https://t.me/alexeyvizma",["Бесплатно","Безкоштовно","Free"]]]}],
  n:["Выносливость — биология. Дисциплина — решение. Вместе они дают энергию.","Витривалість — біологія. Дисципліна — рішення. Разом вони дають енергію.","Endurance is biology. Discipline is a decision. Together they make energy."]}
 };
 var CODES=["ru","uk","en"],LB=["RU","UA","EN"],LI=0;
@@ -153,17 +167,22 @@ function link(u){return Array.isArray(u)?q(T(u)):u}
 function render(a){
   var k=location.hash.slice(1),d=D[k];
   if(!d){home.hidden=false;view.hidden=true;if(a){stagger(document.querySelectorAll('#h1,#sb,.big,#pl,.st,#p3'));count(home)};return}
-  var h='<button class="back" id="bk">'+UI.bk[LI]+'</button><h2>'+esc(T(d.t))+'</h2><p class="lead">'+esc(T(d.l))+'</p>';
+  var h='<button class="back" id="bk">'+UI.bk[LI]+'</button><h2>'+esc(T(d.t))+'</h2><p class="lead">'+esc(T(d.l)).replace(/&lt;br&gt;/g,'<br>')+'</p>';
   d.s.forEach(function(s){
     h+='<h3>'+esc(T(s.h))+'</h3>';
     s.i.forEach(function(x){
-      var sub=T(x[1]);
-      h+='<a class="lk" target="_blank" rel="noopener" href="'+esc(link(x[2]))+'"><div>'+esc(T(x[0]))+(sub?'<small>'+esc(sub)+'</small>':'')+'</div>'+(x[3]?'<span class="pr">'+(x[4]?'<s>'+esc(x[4])+'</s> ':'')+pr(T(x[3]))+'</span>':'')+'</a>';
+      var sub=T(x[1]),price=x[3]?'<span class="pr">'+(x[4]?'<s>'+esc(x[4])+'</s> ':'')+pr(T(x[3]))+'</span>':'';
+      if(x[5]){
+        var cr=x[7]?T(x[7]):["Крипта","Крипта","Crypto"][LI];
+        h+='<div class="prod"><div class="pt"><span>'+esc(T(x[0]))+'</span>'+price+'</div>'+(sub?'<p>'+esc(sub)+'</p>':'')+'<div class="btns"><a class="btn" target="_blank" rel="noopener" href="'+esc(link(x[2]))+'">'+esc(T(x[6]))+' · '+esc(T(x[3]))+'</a><a class="btn crypto" target="_blank" rel="noopener" href="'+esc(x[5])+'">'+esc(cr)+' · '+esc(T(x[3]))+'</a></div></div>';
+      }else{
+        h+='<a class="lk" target="_blank" rel="noopener" href="'+esc(link(x[2]))+'"><div>'+esc(T(x[0]))+(sub?'<small>'+esc(sub)+'</small>':'')+'</div>'+price+'</a>';
+      }
     });
   });
   if(d.n)h+='<p class="note">'+esc(T(d.n))+'</p>';
   view.innerHTML=h;home.hidden=true;view.hidden=false;window.scrollTo(0,0);
-  if(a){stagger(view.querySelectorAll('.back,h2,.lead,h3,.lk,.note'));count(view)}
+  if(a){stagger(view.querySelectorAll('.back,h2,.lead,h3,.lk,.prod,.note'));count(view)}
   document.getElementById("bk").onclick=function(){location.hash="";};
 }
 document.querySelectorAll("[data-go]").forEach(function(b){b.onclick=function(){location.hash=b.dataset.go;}});
