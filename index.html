@@ -96,7 +96,7 @@ h2::after{animation:grow .7s .15s cubic-bezier(.2,.7,.2,1) backwards}
   <button class="big" data-go="freedom"><b id="t1"></b><span id="d1"></span><em id="o1"></em></button>
   <button class="big" data-go="energy"><b id="t2"></b><span id="d2"></span><em id="o2"></em></button>
   <div class="proof"><h4 id="pl"></h4>
-    <div class="st"><div><b class="cn" data-v="15">15</b><small id="s1"></small></div><div><b class="cn" data-v="6">6</b><small id="s2"></small></div><div><b class="cn" data-v="100" data-suf="+">100+</b><small id="s3"></small></div></div>
+    <div class="st"><div><b class="cn" data-v="15">15</b><small id="s1"></small></div><div><b class="cn" data-v="6">6</b><small id="s2"></small></div><div><b class="cn" id="pc" data-v="100">100</b><small id="s3"></small></div></div>
     <p class="pz" id="p3"></p></div>
 </section>
 <section id="view" hidden></section>
@@ -116,7 +116,7 @@ var UI={
  o2:["Консультация — бесплатно →","Консультація — безкоштовно →","Consultation — free →"],
  s1:["лет в зависимостях","років у залежностях","years addicted"],
  s2:["лет свободы","років свободи","years free"],
- s3:["человек прошли путь","людей пройшли шлях","people helped"],
+ s3:["человек выбрали продукт","людей обрали продукт","people chose the product"],
  bk:["← Назад","← Назад","← Back"],
  pa:["СВОБОДА","СВОБОДА","FREEDOM"],
  pb:["ЭНЕРГИЯ","ЕНЕРГІЯ","ENERGY"],
@@ -175,7 +175,9 @@ function paint(a){
 }
 function stagger(els){[].slice.call(els).forEach(function(e,i){e.style.animation='none';void e.offsetWidth;e.style.animation='rise .55s cubic-bezier(.2,.7,.2,1) '+Math.min(i*50,700)+'ms backwards'})}
 function pr(v){var m=/^\$(\d+)$/.exec(v);return m?'<span class="cn" data-pre="$" data-v="'+m[1]+'">'+esc(v)+'</span>':esc(v)}
-function count(root){if(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches)return;root.querySelectorAll('.cn').forEach(function(e,i){var v=+e.dataset.v,pre=e.dataset.pre||'',suf=e.dataset.suf||'',t0=null,dl=350+i*150;e.textContent=pre+'0'+suf;function f(ts){if(t0===null)t0=ts;var p=(ts-t0-dl)/1100;if(p<0){requestAnimationFrame(f);return}p=Math.min(p,1);e.textContent=pre+Math.round(v*(1-Math.pow(1-p,3)))+suf;if(p<1)requestAnimationFrame(f)}requestAnimationFrame(f)})}
+function peopleCount(now){var start=Date.UTC(2026,11,23),d=now||new Date(),today=Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()),days=Math.floor((today-start)/86400000);return 100+3*Math.max(0,days)}
+var pcEl=document.getElementById("pc");pcEl.dataset.v=peopleCount();pcEl.textContent=pcEl.dataset.v;
+function count(root){if(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches){root.querySelectorAll('.cn').forEach(function(e){e.textContent=(e.dataset.pre||'')+e.dataset.v+(e.dataset.suf||'')});return}root.querySelectorAll('.cn').forEach(function(e,i){var v=+e.dataset.v,pre=e.dataset.pre||'',suf=e.dataset.suf||'',t0=null,dl=350+i*150;e.textContent=pre+'0'+suf;function f(ts){if(t0===null)t0=ts;var p=(ts-t0-dl)/1100;if(p<0){requestAnimationFrame(f);return}p=Math.min(p,1);e.textContent=pre+Math.round(v*(1-Math.pow(1-p,3)))+suf;if(p<1)requestAnimationFrame(f)}requestAnimationFrame(f)})}
 function link(u){return Array.isArray(u)?q(T(u)):u}
 function render(a){
   var k=location.hash.slice(1),d=D[k];
